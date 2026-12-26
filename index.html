@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
 header{background:#efe5d8;border-bottom:1px solid var(--line);padding:16px 5vw;display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:5}
 .brand{font-family:Georgia,serif;font-size:clamp(22px,3vw,32px);letter-spacing:.13em}.brand small{display:block;font:10px Arial;letter-spacing:.28em;color:var(--muted);text-align:center}
-button{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;background:var(--ink);color:white;font-weight:700}
+.brand-wrap{display:flex;align-items:center;gap:10px;min-width:0}.brand-logo{width:46px;height:46px;flex:0 0 46px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);box-shadow:0 2px 8px #34291f20}.footer-logo{width:76px;height:76px;display:block;margin:0 auto 12px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);box-shadow:0 3px 12px #0002}button{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;background:var(--ink);color:white;font-weight:700}
 button.secondary{background:transparent;color:var(--ink);border:1px solid var(--gold)}
 .hero{padding:66px 6vw 58px;text-align:center;background:linear-gradient(135deg,#f5eadc,#e8d7c3)}
 .eyebrow{letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:bold}
@@ -36,12 +36,12 @@ footer{background:#34291f;color:#f8f1e8;padding:34px 5vw;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="brand">NOUIHAL HOME<small>BY NOUIHAL</small></div><button id="cartToggle">Panier · <span id="cartCount">0</span></button></header>
+<header><div class="brand-wrap"><img class="brand-logo" src="logo-nouihal-home.jpg" alt="Logo NOUIHAL HOME"><div class="brand">NOUIHAL HOME<small>BY NOUIHAL</small></div></div><button id="cartToggle">Panier · <span id="cartCount">0</span></button></header>
 <section class="hero"><div class="eyebrow">Élégance pour votre maison & votre famille</div><h1>Le confort, avec une touche d’élégance.</h1><p>Découvrez notre sélection NOUIHAL HOME. Choisissez vos articles et envoyez votre commande directement par WhatsApp.</p><button onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})">Découvrir la boutique</button></section>
 <main class="wrap" id="boutique"><div class="section-head"><div><div class="eyebrow">Notre sélection</div><h2>La boutique</h2></div></div>
 <div class="filters" id="filters"><button class="active" data-filter="Tous">Tous</button><button data-filter="Bagages">Bagages</button><button data-filter="Linge">Linge de maison</button><button data-filter="Peignoirs">Peignoirs</button><button data-filter="Bébé">Bébé & accessoires</button></div>
 <div class="grid" id="products"></div></main>
-<footer><div class="brand">NOUIHAL HOME</div><p>By Nouihal · Nador, Maroc</p><p class="note" style="color:#d9c9b6">Contact et commandes par WhatsApp : +212 604 541 546</p></footer>
+<footer><img class="footer-logo" src="logo-nouihal-home.jpg" alt="Logo NOUIHAL HOME"><div class="brand">NOUIHAL HOME</div><p>By Nouihal · Nador, Maroc</p><p class="note" style="color:#d9c9b6">Contact et commandes par WhatsApp : +212 604 541 546</p></footer>
 <aside class="cart-panel" id="cart"><div class="section-head"><h2 style="font-size:25px">Votre panier</h2><button class="secondary" id="closeCart">Fermer</button></div><div id="cartItems"></div><button style="width:100%" id="checkout">Commander sur WhatsApp</button><p class="note">Votre commande sera préparée dans WhatsApp. Vous devrez vérifier puis envoyer le message.</p></aside>
 <script>
 const products=[
