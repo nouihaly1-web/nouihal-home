@@ -42,7 +42,7 @@ h2{font:32px Georgia,serif;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap
 <section class="hero"><div class="eyebrow" data-i18n="heroEyebrow">Élégance pour votre maison & votre famille</div><h1 data-i18n="heroTitle">Le confort, avec une touche d’élégance.</h1><p data-i18n="heroText">Découvrez notre sélection NOUIHAL HOME. Choisissez vos articles et envoyez votre commande directement par WhatsApp.</p><button data-i18n="discover" onclick="document.querySelector('#boutique').scrollIntoView({behavior:'smooth'})">Découvrir la boutique</button></section>
 <section class="delivery-banner" aria-label="Delivery information"><strong><span class="delivery-marquee-track"><span class="delivery-marquee-copy"><span class="delivery-icon" aria-hidden="true">🚚</span><span data-i18n="deliveryHeadline" style="display:inline;color:inherit;margin:0;font:inherit">Livraison dans toutes les villes du Maroc en 24 heures</span></span></span></strong><span data-i18n="deliverySub">Rapide et pratique, partout au Maroc.</span></section>
 <main class="wrap" id="boutique"><div class="section-head"><div><div class="eyebrow" data-i18n="selection">Notre sélection</div><h2 data-i18n="shop">La boutique</h2></div></div>
-<div class="filters" id="filters"><button class="active" data-filter="Tous" data-i18n="all">Tous</button><button data-filter="Linge" data-i18n="linen">Linge de maison</button><button data-filter="NouvelleCollection" data-i18n="newCollection">Parures de lit élégantes</button><button data-filter="Oreillers" data-i18n="pillows">Oreillers</button><button data-filter="Serviettes" data-i18n="towels">Serviettes de bain</button><button data-filter="PeignoirsNouveaux" data-i18n="bathrobes">Peignoirs</button></div>
+<div class="filters" id="filters"><button class="active" data-filter="Tous" data-i18n="all">Tous</button><button data-filter="Linge" data-i18n="linen">Linge de maison</button><button data-filter="NouvelleCollection" data-i18n="newCollection">Parures de lit élégantes</button><button data-filter="Oreillers" data-i18n="pillows">Oreillers</button><button data-filter="Serviettes" data-i18n="towels">Serviettes de bain</button><button data-filter="Serviettes" data-i18n="bathrobes">Peignoirs</button></div>
 <div class="grid" id="products"></div></main>
 <footer><img class="footer-logo" src="logo-nouihal-home.jpg" alt="Logo NOUIHAL HOME"><div class="brand">NOUIHAL HOME</div><p data-i18n="byNouihal">By Nouihal · Nador, Maroc</p><a class="instagram-link" href="https://www.instagram.com/nouihal_home?gwpx=YTdiZGNpaGg0OXZ4&amp;utm_source=qr" target="_blank" rel="noopener"><span class="instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><span data-i18n="instagramLabel">Suivez-nous sur Instagram</span></a><a class="store-location" href="https://maps.app.goo.gl/GRBw2i6qxwVSfqkq8?g_st=an" target="_blank" rel="noopener" aria-label="Nador Center, magasin D33 – ouvrir Google Maps"><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&format=png&data=https%3A%2F%2Fmaps.app.goo.gl%2FGRBw2i6qxwVSfqkq8%3Fg_st%3Dan" alt="QR code pour trouver NOUIHAL HOME dans Google Maps"><span>Nador Center</span><span data-i18n="storeNumber">Numéro du magasin : D33 · 1er étage</span></a></footer>
 <div class="image-viewer" id="imageViewer" role="dialog" aria-modal="true" aria-label="Product image" onclick="closeImage(event)"><button type="button" aria-label="Close image" onclick="closeImage(event)">×</button><button type="button" class="gallery-prev" aria-label="Previous photo" onclick="changeGallery(-1,event)">‹</button><img id="viewerImage" src="" alt=""><button type="button" class="gallery-next" aria-label="Next photo" onclick="changeGallery(1,event)">›</button><div class="viewer-caption" id="viewerCaption"></div><div class="gallery-count" id="galleryCount"></div></div><aside class="cart-panel" id="cart"><div class="section-head"><h2 style="font-size:25px" data-i18n="yourCart">Votre panier</h2><button class="secondary" id="closeCart" data-i18n="close">Fermer</button></div><div id="cartItems"></div><button style="width:100%" id="checkout" data-i18n="checkout">Commander sur WhatsApp</button><p class="note" data-i18n="checkoutNote">Votre commande sera préparée dans WhatsApp. Vous devrez vérifier puis envoyer le message.</p></aside>
@@ -86,8 +86,8 @@ const products=[
 ["Parure de lit géométrique – Noir et blanc","NouvelleCollection",["WhatsApp%20Image%202026-12-28%20at%2022.39.24%20(1).jpeg"]],
 ["Oreiller Memory Premium – 50 × 80 cm","Oreillers",["WhatsApp%20Image%202026-12-31%20at%2011.29.42.jpeg"]],
 ["Parure de lit Stone – Noir et gris","NouvelleCollection",["stone-bedding.jpg.jpeg"]],
-["Bademantel brodé blanc – Coffret cadeau","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.16.jpeg"]],
-["Bademantel brodé rose – Coffret cadeau","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(1).jpeg"]],
+["Bademantel brodé blanc – Coffret cadeau","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.16.jpeg"]],
+["Bademantel brodé rose – Coffret cadeau","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(1).jpeg"]],
 ["Set de serviettes blanc et doré","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(2).jpeg"]],
 ["Set de serviettes bleu et doré","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(3).jpeg"]],
 ["Set de serviettes Diana – Motifs ornementaux","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(4).jpeg"]],
@@ -95,11 +95,11 @@ const products=[
 ["Set de serviettes Diana – Motifs géométriques multicolores","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17.jpeg"]],
 ["Set de serviettes Barocco – Broderies","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(1).jpeg"]],
 ["Serviette de bain blanche classique","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(2).jpeg"]],
-["Peignoir blanc classique","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(3).jpeg"]],
-["Peignoir rayé – Bleu, noir et beige","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(4).jpeg"]],
-["Peignoir rayé – Bleu et turquoise","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(5).jpeg"]],
-["Coffret peignoir Velvet Home – Taupe et rose","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(6).jpeg"]],
-["Coffret peignoir Velvet Home – Blanc et rose","PeignoirsNouveaux",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(7).jpeg"]]
+["Peignoir blanc classique","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(3).jpeg"]],
+["Peignoir rayé – Bleu, noir et beige","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(4).jpeg"]],
+["Peignoir rayé – Bleu et turquoise","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(5).jpeg"]],
+["Coffret peignoir Velvet Home – Taupe et rose","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(6).jpeg"]],
+["Coffret peignoir Velvet Home – Blanc et rose","Serviettes",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(7).jpeg"]]
 ];
 
 const translations={
