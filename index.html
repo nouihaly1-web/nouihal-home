@@ -85,7 +85,21 @@ const products=[
 ["Parure de lit satinée – Bordeaux","NouvelleCollection",["WhatsApp%20Image%202026-12-28%20at%2022.39.23.jpeg"]],
 ["Parure de lit géométrique – Noir et blanc","NouvelleCollection",["WhatsApp%20Image%202026-12-28%20at%2022.39.24%20(1).jpeg"]],
 ["Oreiller Memory Premium – 50 × 80 cm","Oreillers",["WhatsApp%20Image%202026-12-31%20at%2011.29.42.jpeg"]],
-["Parure de lit Stone – Noir et gris","NouvelleCollection",["stone-bedding.jpg.jpeg"]]
+["Parure de lit Stone – Noir et gris","NouvelleCollection",["stone-bedding.jpg.jpeg"]],
+["Nouveau produit 01","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.16.jpeg"]],
+["Nouveau produit 02","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(1).jpeg"]],
+["Nouveau produit 03","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(2).jpeg"]],
+["Nouveau produit 04","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(3).jpeg"]],
+["Nouveau produit 05","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(4).jpeg"]],
+["Nouveau produit 06","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.16%20(5).jpeg"]],
+["Nouveau produit 07","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17.jpeg"]],
+["Nouveau produit 08","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(1).jpeg"]],
+["Nouveau produit 09","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(2).jpeg"]],
+["Nouveau produit 10","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(3).jpeg"]],
+["Nouveau produit 11","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(4).jpeg"]],
+["Nouveau produit 12","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(5).jpeg"]],
+["Nouveau produit 13","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(6).jpeg"]],
+["Nouveau produit 14","Nouveautés",["WhatsApp%20Image%202026-12-31%20at%2017.18.17%20(7).jpeg"]]
 ];
 
 const translations={
@@ -104,8 +118,12 @@ productNames.en.push("Memory Premium Pillow – 50 × 80 cm");
 productNames.en.push("Stone Bedding Set – Black and Grey");
 productNames.ar.push("وسادة ميموري بريميوم – 50 × 80 سم");
 productNames.ar.push("طقم سرير ستون – أسود ورمادي");
+productNames.en.push("New product 01","New product 02","New product 03","New product 04","New product 05","New product 06","New product 07","New product 08","New product 09","New product 10","New product 11","New product 12","New product 13","New product 14");
+productNames.ar.push("منتج جديد 01","منتج جديد 02","منتج جديد 03","منتج جديد 04","منتج جديد 05","منتج جديد 06","منتج جديد 07","منتج جديد 08","منتج جديد 09","منتج جديد 10","منتج جديد 11","منتج جديد 12","منتج جديد 13","منتج جديد 14");
+
 function productName(n,i){return currentLanguage==="en"?productNames.en[i]:currentLanguage==="ar"?productNames.ar[i]:n}
 const productPrices=Array.from({length:36},(_,i)=>i<10?550:i<25?800:1700);[productPrices[0],productPrices[13]]=[productPrices[13],productPrices[0]];productPrices.push(150);productPrices.push(1700);
+productPrices.push(...Array(14).fill(null));
 function formatPrice(i){const price=productPrices[i];if(price===null||price===undefined)return "";return currentLanguage==="ar"?price+" د.م.":currentLanguage==="en"?price+" MAD":price+" DH"}
 function applyLanguage(lang){currentLanguage=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelector("#cartToggle").childNodes[0].textContent=t("cart")+" · ";renderProducts(document.querySelector("#filters button.active")?.dataset.filter||"Tous");renderCart()}
 document.querySelector("#languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
