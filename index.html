@@ -124,6 +124,7 @@ productNames.ar.push("طقم رداء حمام أبيض مطرز","طقم ردا
 function productName(n,i){return currentLanguage==="en"?productNames.en[i]:currentLanguage==="ar"?productNames.ar[i]:n}
 const productPrices=Array.from({length:36},(_,i)=>i<10?550:i<25?800:1700);[productPrices[0],productPrices[13]]=[productPrices[13],productPrices[0]];productPrices.push(150);productPrices.push(1700);
 productPrices.push(...Array(14).fill(null));
+productPrices[46]=200;productPrices[47]=200;
 productPrices[42]=220;
 productPrices[48]=150;
 productPrices[38]=770;productPrices[39]=1200;productPrices[40]=350;productPrices[41]=350;
