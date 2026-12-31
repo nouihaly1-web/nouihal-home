@@ -84,7 +84,8 @@ const products=[
 ["Parure de lit à motifs géométriques – Beige","NouvelleCollection",["WhatsApp%20Image%202026-12-28%20at%2022.39.23%20(10).jpeg","WhatsApp%20Image%202026-12-28%20at%2022.39.23%20(3).jpeg"]],
 ["Parure de lit satinée – Bordeaux","NouvelleCollection",["WhatsApp%20Image%202026-12-28%20at%2022.39.23.jpeg"]],
 ["Parure de lit géométrique – Noir et blanc","NouvelleCollection",["WhatsApp%20Image%202026-12-28%20at%2022.39.24%20(1).jpeg"]],
-["Oreiller Memory Premium – 50 × 80 cm","Oreillers",["WhatsApp%20Image%202026-12-31%20at%2011.29.42.jpeg"]]
+["Oreiller Memory Premium – 50 × 80 cm","Oreillers",["WhatsApp%20Image%202026-12-31%20at%2011.29.42.jpeg"]],
+["Parure de lit Stone – Noir et gris","NouvelleCollection",["stone-bedding.jpg.jpeg"]]
 ];
 
 const translations={
@@ -100,9 +101,11 @@ ar:["طقم سرير مودينا بتغليف أنيق","غطاء مربعات 
 productNames.en.push(...["Elegant Bedding Set – White Lace","Circular Pattern Bedding Set – Burgundy","Floral Bedding Set – Orange and Burgundy","Quilted Bedding Set – Beige and Burgundy","Satin Bedding Set – Champagne","Elegant Bedding Set – Golden Beige","Satin Bedding Set – Ivory and Rhinestones","Floral Bedding Set – Beige and Cream","Geometric Bedding Set – Beige","Satin Bedding Set – Burgundy","Geometric Bedding Set – Black and White"]);
 productNames.ar.push(...["طقم سرير أنيق – أبيض ودانتيل","طقم سرير بنقوش دائرية – عنابي","طقم سرير زهري – برتقالي وعنابي","طقم سرير مبطن – بيج وعنابي","طقم سرير ساتان – شامبانيا","طقم سرير أنيق – بيج ذهبي","طقم سرير ساتان – عاجي وأحجار لامعة","طقم سرير زهري – بيج وكريمي","طقم سرير هندسي – بيج","طقم سرير ساتان – عنابي","طقم سرير هندسي – أسود وأبيض"]);
 productNames.en.push("Memory Premium Pillow – 50 × 80 cm");
+productNames.en.push("Stone Bedding Set – Black and Grey");
 productNames.ar.push("وسادة ميموري بريميوم – 50 × 80 سم");
+productNames.ar.push("طقم سرير ستون – أسود ورمادي");
 function productName(n,i){return currentLanguage==="en"?productNames.en[i]:currentLanguage==="ar"?productNames.ar[i]:n}
-const productPrices=Array.from({length:36},(_,i)=>i<10?550:i<25?800:1700);[productPrices[0],productPrices[13]]=[productPrices[13],productPrices[0]];productPrices.push(150);
+const productPrices=Array.from({length:36},(_,i)=>i<10?550:i<25?800:1700);[productPrices[0],productPrices[13]]=[productPrices[13],productPrices[0]];productPrices.push(150);productPrices.push(1700);
 function formatPrice(i){const price=productPrices[i];if(price===null||price===undefined)return "";return currentLanguage==="ar"?price+" د.م.":currentLanguage==="en"?price+" MAD":price+" DH"}
 function applyLanguage(lang){currentLanguage=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));document.querySelector("#cartToggle").childNodes[0].textContent=t("cart")+" · ";renderProducts(document.querySelector("#filters button.active")?.dataset.filter||"Tous");renderCart()}
 document.querySelector("#languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
